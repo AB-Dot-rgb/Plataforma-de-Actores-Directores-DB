@@ -1,0 +1,20 @@
+-- Extensión para UUIDs (Supabase ya soporta esto)
+create extension if not exists pgcrypto with schema extensions;
+
+-- Tabla de Actores
+create table  actores (
+  id uuid primary key default gen_random_uuid(),
+  nombre text not null,
+  nacionalidad text,
+  fecha_nacimiento date,
+  created_at timestamptz not null default now()
+);
+
+-- Tabla de Directores
+create table  directores (
+  id uuid primary key default gen_random_uuid(),
+  nombre text not null,
+  nacionalidad text,
+  fecha_nacimiento date,
+  created_at timestamptz not null default now()
+);
